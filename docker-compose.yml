@@ -1,0 +1,14 @@
+name: posmathmarket
+services:
+  pos:
+    build: .
+    container_name: posmathmarket
+    init: true
+    restart: unless-stopped
+    ports:
+      # ค่าเริ่มต้นเปิดได้เฉพาะในเครื่องนี้ ตั้ง POS_BIND=0.0.0.0 ในไฟล์ .env ถ้าจะเปิดจากมือถือในวง Wi-Fi
+      - "${POS_BIND:-127.0.0.1}:${POS_PORT:-8090}:3000"
+    volumes:
+      - pos-data:/data
+volumes:
+  pos-data:

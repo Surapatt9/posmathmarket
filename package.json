@@ -1,0 +1,8 @@
+{
+  "name": "posmathmarket",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node --disable-warning=ExperimentalWarning server.js" },
+  "dependencies": { "@fontsource-variable/anuphan": "5.3.1" }
+}
